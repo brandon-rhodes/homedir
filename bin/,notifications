@@ -1,0 +1,12 @@
+#!/bin/bash
+
+sqlite3 \
+    /home/brandon/.cache/xfce4/notifyd/log.sqlite \
+    "select '
+====
+' || summary || '
+====
+' || body from notifications order by timestamp desc limit 10" \
+    > ~/.cache/notifications.txt
+
+emacs ~/.cache/notifications.txt

@@ -112,18 +112,21 @@ Key Equal A 4  Exec exec $HOME/bin/,wc
 Key a A 4  Menu Applications Nop
 Key b A 4  Menu BrowserBookmarks Nop
 Key c A 4  Exec exec xterm -geometry 60x16 -T 'TOP Calculator' -e 'units'
-#Key d A 4  Exec exec $HOME/.fvwm/downloads.py
 Key d A 4  Menu DownloadsMenu
 Key e A 4  Exec exec emacs
+# f
 Key g A 4  Exec exec browser "https://github.com/notifications"
+# h
 Key i A 4  All (CurrentPage, !Iconic) Iconify
 Key i A 4S All (CurrentPage, Iconic) Iconify
 Key j A 4  Menu Emoji Nop
+# k
 Key l A 4  Lower
 Key m A 4  Exec exec bash $HOME/.fvwm/open-in-google-maps.sh
 Key n A 4  Exec exec ,browser
 Key o A 4  Exec exec open $HOME/Downloads/"$(ls -tr ~/Downloads | tail -1)"
 Key p A 4  Menu Pastes Nop
+# q
 Key r A 4  Exec exec $HOME/.fvwm/clipboard-rot13.py
 Key s A 4  Menu SshDestinations Nop
 Key t A 4  Exec exec alacritty
@@ -215,7 +218,8 @@ AddToMenu Applications "Applications" Title
 + "&x. Xterm"     Exec exec xterm
 
 DestroyMenu Clipboard
-AddToMenu Clipboard "Type clipboard" Exec exec ,type-clipboard
+AddToMenu Clipboard "&Notifications" Exec exec ,notifications
+AddToMenu Clipboard "&Type clipboard" Exec exec ,type-clipboard
 
 DestroyFunc BuildDownloadsMenu
 AddToFunc BuildDownloadsMenu
