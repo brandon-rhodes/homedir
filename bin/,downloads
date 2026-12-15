@@ -13,13 +13,18 @@
 
 import argparse
 import datetime as dt
+import os
+#import subprocess
 import sys
 from pathlib import Path
+
+directory = Path('~/Downloads').expanduser()
 
 def main(argv):
     parser = argparse.ArgumentParser(description='Download directory actions')
     subparsers = parser.add_subparsers(dest='action')
 
+    subparsers.add_parser('drop', help='Move most recent file to the trash')
     subparsers.add_parser('list', help='List most recently modified files')
     args = parser.parse_args(argv)
 
@@ -27,19 +32,28 @@ def main(argv):
     if action is None:
         action = 'list'
 
-    if action == 'list':
+    if action == 'drop':
+        files = list_files_by_mtime()
+        victim = files[-1]
+        print(directory / victim)
+        os.execvp("gio", ['gio', 'trash', victim])
+
+    elif action == 'list':
        list()
 
 def list():
     length = 5
-    directory = Path('~/Downloads').expanduser()
-    files = [f for f in directory.iterdir() if f.is_file()]
-    files.sort(key=lambda x: x.stat().st_mtime)
+    files = list_files_by_mtime()
     for f in files[-length:]:
         stat = f.stat()
         date = dt.datetime.fromtimestamp(stat.st_mtime, tz=dt.timezone.utc)
         datestr = date.strftime('%Y-%m-%d %H:%M')
         print(f' {stat.st_size:11,}  {datestr}  {f.name}')
+
+def list_files_by_mtime():
+    files = [f for f in directory.iterdir() if f.is_file()]
+    files.sort(key=lambda x: x.stat().st_mtime)
+    return files
 
 if __name__ == '__main__':
     main(sys.argv[1:])
