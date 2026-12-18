@@ -30,12 +30,10 @@ sudo dpkg-reconfigure --frontend=noninteractive locales
 apt-cache search . | awk '{print $1}' | sort > /tmp/existing-packages
 
 for package in \
-    adb android-sdk-platform-tools-common `: for backing up an Android phone` \
     alacritty        `: terminal with better font support than xterm` \
     apt-file         `: to find where files come from` \
     argyll           `: to color-calibrate my displays` \
     autocutsel       `: unifies the X Windows clipboard and selection` \
-    cabextract       `: for extracting binary Windows drivers ` \
     ccache           `: for bypassing inefficient Python extension builds` \
     colordiff wdiff  `: for the occasional need to diff outside of git ` \
     cscope           `: for that rare trawl through C code ` \
@@ -47,7 +45,6 @@ for package in \
     emacs-el         `: readable LISP source` \
     evince           `: PDF viewer - auto-reloads, but keeps position in doc` \
     exfat-fuse exfatprogs `: format USB drives so they can hold large files` \
-    exuberant-ctags  `: ancient source scanning tool` \
     fvwm             `: window manager` \
     fvwm3            `: apparently they went and made a third one` \
     fonts-inconsolata `: favorite console font` \
@@ -58,8 +55,6 @@ for package in \
     gnome-disk-utility `: to make it easy to reformat flash drives` \
     groff            `: for processing old documents` \
     html2text        `: when data is available in no better format` \
-    htop             `: much better "top" command` \
-    indicator-cpufreq `: for pegging the CPU speed when I need to` \
     inkscape         `: SVG editing` \
     inotify-tools    `: for waiting on files to change` \
     intel-microcode  `: processor bugfixes, if applicable` \
@@ -75,17 +70,14 @@ for package in \
     pcregrep         `: reasonable RE syntax, and can capture groups` \
     pdftk-java       `: perform various useful operations on PDFs` \
     pwgen            `: random passwords` \
-    pypy pypy-dev    `: for when I want to be fast` \
     python2-dev      `: for when I feel old fashioned` \
     python-pypdf2    `: for HOME/bin/pdfnup` \
     python3 python3-dev `: for when I feel modern` \
-    idle-python2.7   `: for showing IDLE and turtle to newcomers` \
     libssl-dev       `: for compiling things that need cryptography` \
     network-manager-applet `: simple applet for choosing among networks` \
     nmap             `: for finding the IP address of printers on the LAN` \
     plocate          `: fast file search` \
-    recordmydesktop  `: for screencasts` \
-    ripgrep          `: Emacs Consult has a command that uses this` \
+    ripgrep          `: a favorite recursive grep in both shell and Emacs` \
     s3cmd            `: the cloud` \
     subversion       `: for running integration tests on uncommitted project` \
     suckless-tools   `: simple tools to go with my simple window manager` \
@@ -94,12 +86,11 @@ for package in \
     texlive-latex-recommended `: for building PDF documentation with Sphinx` \
     texlive-latex-extra \
     texlive-fonts-recommended \
-    texlive-extra-utils `: to get pdfnup` \
     tig              `: my preferred way to browse git blame` \
     traceroute       `: when I want something quieter than mtr` \
     trayer           `: lets me click the network manager` \
     tree             `: for when ls is simply not enough` \
-    ttf-ubuntu-font-family `: default Ubuntu font family, for emacs` \
+    ttf-ubuntu-font-family `: default Ubuntu font family` \
     tzdata-legacy    `: support time zone aliases like US/Eastern` \
     units            `: desk calculator` \
     wakeonlan        `: for waking up other machines I have suspended` \
@@ -119,7 +110,7 @@ for package in \
     zsh              `: favorite shell` \
     \
     `: Mount remote filesystems` \
-    bindfs encfs smbnetfs sshfs \
+    bindfs encfs sshfs \
     \
     `: for building tools like ag and ledger` \
     automake libpcre3-dev pkg-config \
